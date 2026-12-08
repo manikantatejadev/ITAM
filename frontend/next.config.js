@@ -2,11 +2,11 @@
 const nextConfig = {
   reactStrictMode: true,
   async rewrites() {
-    const apiBase = process.env.API_URL || 'http://localhost:5001';
+    if (!process.env.API_URL) return [];
     return [
       {
         source: '/api/:path*',
-        destination: `${apiBase}/api/:path*`,
+        destination: `${process.env.API_URL}/api/:path*`,
       },
     ];
   },
