@@ -1,0 +1,62 @@
+:root {
+  --progress-blue: #3b82f6;
+  --progress-blue-dark: #2563eb;
+  --progress-gray-50: #f9fafb;
+  --progress-gray-100: #f3f4f6;
+  --progress-gray-200: #e5e7eb;
+  --progress-gray-300: #d1d5db;
+  --progress-gray-400: #9ca3af;
+  --progress-gray-600: #4b5563;
+  --progress-gray-700: #374151;
+  --progress-gray-800: #1f2937;
+  --progress-gray-900: #111827;
+}
+
+/* Progress theme colors */
+.bg-progress-dark {
+  background-color: var(--progress-gray-800);
+}
+
+.bg-progress-blue {
+  background-color: var(--progress-blue);
+}
+
+.bg-progress-blue:hover {
+  background-color: var(--progress-blue-dark);
+}
+
+.text-progress-blue {
+  color: var(--progress-blue);
+}
+
+.text-progress-gray-400 {
+  color: var(--progress-gray-400);
+}
+
+.text-progress-gray-100 {
+  color: var(--progress-gray-100);
+}
+
+.badge.bg-success {
+  background-color: #10b981 !important;
+}
+
+.badge.bg-danger {
+  background-color: #ef4444 !important;
+}
+
+/* Card hover effects */
+.card:hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Focus states */
+.input-field:focus {
+  border-color: var(--progress-blue) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}

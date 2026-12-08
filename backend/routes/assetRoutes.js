@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const assetController = require('../controllers/assetController');
+
+router.get('/', assetController.getAssets);
+router.post('/import', assetController.importAssets);
+router.get('/:id', assetController.getAssetById);
+router.post('/', assetController.createAsset);
+router.post('/:id/verify', assetController.verifyAsset);
+router.put('/:id', assetController.updateAsset);
+router.delete('/:id', assetController.deleteAsset);
+
+module.exports = router;

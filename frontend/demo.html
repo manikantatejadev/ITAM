@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Asset Management Platform</title>
+  <style>
+    :root {
+      --progress-blue: #3b82f6;
+      --progress-blue-dark: #2563eb;
+      --progress-gray-50: #f9fafb;
+      --progress-gray-100: #f3f4f6;
+      --progress-gray-200: #e5e7eb;
+      --progress-gray-300: #d1d5db;
+      --progress-gray-400: #9ca3af;
+      --progress-gray-600: #4b5563;
+      --progress-gray-700: #374151;
+      --progress-gray-800: #1f2937;
+      --progress-gray-900: #111827;
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+      --font-display: 'Poppins', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      background-color: var(--progress-gray-50);
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      background-color: var(--progress-gray-800);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .navbar-brand span {
+      color: var(--progress-blue);
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--progress-blue);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 4.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero h1 {
+      color: var(--progress-gray-900);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--progress-gray-600);
+      font-size: 1rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--progress-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--progress-gray-600);
+      font-size: 0.875rem;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--progress-gray-200);
+    }
+
+    th {
+      color: var(--progress-gray-500);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: var(--progress-gray-50);
+    }
+
+    .status-badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background-color: #d1fae5;
+      color: #059669;
+    }
+
+    .status-maintenance {
+      background-color: #fef3c7;
+      color: #eab308;
+    }
+
+    .action-btn {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      background: none;
+      border: 1px solid var(--progress-gray-300);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--progress-gray-600);
+    }
+
+    .action-btn:hover {
+      background: var(--progress-gray-100);
+      color: var(--progress-blue);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--progress-gray-600);
+      font-size: 0.875rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid var(--progress-gray-300);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: var(--progress-blue);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--progress-gray-200);
+      color: var(--progress-gray-800);
+    }
+
+    .btn-secondary:hover {
+      background: var(--progress-gray-300);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--progress-gray-400);
+    }
+
+    .footer {
+      background: var(--progress-gray-800);
+      color: white;
+      padding: 2rem;
+      margin-top: 4rem;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span>▶</span>IT Asset Pro
+    </div>
+    <div class="nav-links">
+      <a href="#assets">Assets</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <h1>IT Asset Management Platform</h1>
+      <p>Manage your organization's IT assets with a modern, intuitive interface</p>
+      
+      <div class="stats-row" id="stats">
+        <!-- Stats will be injected by JavaScript -->
+      </div>
+    </div>
+
+    <div class="table-container">
+      <h2 style="margin-top: 0; margin-bottom: 1rem;">Asset Inventory</h2>
+      <table id="assets-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Asset Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Serial #</th>
+            <th>Assigned To</th>
+            <th>Department</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows will be injected by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="add-asset-form" style="margin-top: 2rem; padding: 1.5rem; background: white; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); display: none;">
+      <h3 style="margin-top: 0; margin-bottom: 1rem;">Add New Asset</h3>
+      <div class="form-group">
+        <label>Asset Name</label>
+        <input type="text" id="asset-name" required>
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select id="asset-type">
+          <option value="Laptop">Laptop</option>
+          <option value="Desktop">Desktop</option>
+          <option value="Printer">Printer</option>
+          <option value="Workstation">Workstation</option>
+          <option value="Server">Server</option>
+          <option value="Mobile">Mobile Device</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="asset-status">
+          <option value="Active">Active</option>
+          <option value="Maintenance">Maintenance</option>
+          <option value="Retired">Retired</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Serial Number</label>
+        <input type="text" id="asset-serial">
+      </div>
+      <div class="form-group">
+        <label>Assigned To</label>
+        <input type="text" id="asset-assigned">
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <input type="text" id="asset-department">
+      </div>
+      <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+        <button class="btn btn-secondary" onclick="closeForm()">Cancel</button>
+        <button class="btn" onclick="addAsset()">Add Asset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>IT Asset Management Platform • Built with Progress Theme</p>
+    </div>
+  </footer>
+
+  <script>
+    // Fetch assets from the backend API
+    async function loadAssets() {
+      try {
+        const response = await fetch('http://localhost:5000/api/assets');
+        if (!response.ok) throw new Error('Network response was not ok');
+        const assets = await response.json();
+        
+        // Update stats
+        const totalAssets = assets.length;
+        const activeAssets = assets.filter(a => a.status === 'Active').length;
+        
+        document.getElementById('stats').innerHTML = `
+          <div class="stat-card">
+            <div class="stat-number">${totalAssets.toLocaleString()}</div>
+            <div class="stat-label">Total Assets</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">${activeAssets}</div>
+            <div class="stat-label">Active Assets</div>
+          </div>
+        `;
+        
+        // Render table
+        const tbody = document.querySelector('#assets-table tbody');
+        tbody.innerHTML = '';
+        
+        assets.forEach((asset, index) => {
+          const statusClass = asset.status === 'Active' ? 'status-active' : 'status-maintenance';
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${asset.name}</td>
+            <td>${asset.type}</td>
+            <td><span class="status-badge ${statusClass}">${asset.status}</span></td>
+            <td>${asset.serialNumber}</td>
+            <td>${asset.assignedTo || 'Unassigned'}</td>
+            <td>${asset.department || 'Not specified'}</td>
+            <td>
+              <button class="action-btn" onclick="viewAsset('${asset.id}')">View</button>
+              <button class="action-btn" onclick="deleteAsset('${asset.id}')">Delete</button>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+      } catch (error) {
+        console.error('Error loading assets:', error);
+        document.getElementById('assets-table').innerHTML = '<tr><td colspan="8" style="text-align: center; color: red;">Could not load assets. Make sure the backend is running on port 5000.</td></tr>';
+      }
+    }
+
+    // Add new asset
+    async function addAsset() {
+      const assetData = {
+        name: document.getElementById('asset-name').value,
+        type: document.getElementById('asset-type').value,
+        status: document.getElementById('asset-status').value,
+        serialNumber: document.getElementById('asset-serial').value,
+        assignedTo: document.getElementById('asset-assigned').value,
+        department: document.getElementById('asset-department').value
+      };
+      
+      try {
+        await fetch('http://localhost:5000/api/assets', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(assetData),
+        });
+        
+        loadAssets();
+        closeForm();
+      } catch (error) {
+        console.error('Error adding asset:', error);
+        alert('Failed to add asset. Make sure the backend is running.');
+      }
+    }
+
+    // Close form
+    function closeForm() {
+      document.getElementById('add-asset-form').style.display = 'none';
+      // Reset form
+      document.getElementById('asset-form').reset();
+    }
+
+    // Delete asset
+    async function deleteAsset(id) {
+      if (confirm('Are you sure you want to delete this asset?')) {
+        try {
+          await fetch(`http://localhost:5000/api/assets/${id}`, {
+            method: 'DELETE',
+          });
+          loadAssets();
+        } catch (error) {
+          console.error('Error deleting asset:', error);
+        }
+      }
+    }
+
+    // View asset detail
+    function viewAsset(id) {
+      alert(`Viewing asset details: ${id}\n\nThis would navigate to a detailed view of the asset.`);
+    }
+
+    // Initialize
+    loadAssets();
+    
+    // Show add form when "Add New" is clicked (we'll just show it directly since we don't have a navbar "Add" button in this static version)
+    document.addEventListener('DOMContentLoaded', () => {
+      // The form is already in the HTML, just needs to be revealed
+      const addBtn = document.querySelector('.add-asset-btn');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          document.getElementById('add-asset-form').style.display = 'block';
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
